@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package gtfs;
+
+option go_package = "./;gtfs";
+
+// raw data models
+
+message Trip {
+  string trip_id = 1;
+  string route_id = 2;
+  string service_id = 3;
+  string trip_headsign = 4;
+  int32 direction_id = 5;
+  string block_id = 6;
+  string shape_id = 7;
+}
+
+message Stop {
+  string stop_id = 1;
+  string stop_code = 2;
+  string stop_name = 3;
+  string stop_desc = 4;
+  double stop_lat = 5;
+  double stop_lon = 6;
+  string zone_id = 7;
+  string stop_url = 8;
+  int32 location_type = 9;
+  string parent_station = 10;
+  string stop_timezone = 11;
+  int32 wheelchair_boarding = 12;
+  string platform_code = 13;
+}
+
+message Route {
+  string route_id = 1;
+  string agency_id = 2;
+  string route_short_name = 3;
+  string route_long_name = 4;
+  string route_desc = 5;
+  int32 route_type = 6;
+  string route_url = 7;
+  string route_color = 8;
+  string route_text_color = 9;
+}
+
+// Represents a single row in shapes.txt (Not sent to mobile app)
+message ShapePoint {
+  string shape_id = 1;
+  double shape_pt_lat = 2;
+  double shape_pt_lon = 3;
+  int32 shape_pt_sequence = 4;
+  float shape_dist_traveled = 5;
+}
+
+// Represents a single row in stop_times.txt
+message StopTime {
+  string trip_id = 1;
+  string arrival_time = 2;
+  string departure_time = 3;
+  string stop_id = 4;
+  int32 stop_sequence = 5;
+  string stop_headsign = 6;
+  int32 pickup_type = 7;
+  int32 drop_off_type = 8;
+  float shape_dist_traveled = 9;
+  int32 timepoint = 10;
+}
+
+// Collections for bulk storage
+message TripCollection { repeated Trip trips = 1; }
+message StopCollection { repeated Stop stops = 1; }
+message RouteCollection { repeated Route routes = 1; }
+message ShapePointCollection { repeated ShapePoint shape_points = 1; }
+
+// app models
+
+message RouteDetail {
+  string route_id = 1;
+  string trip_id = 2;   
+  string shape_id = 3;  
+
+  // display data
+  string route_short_name = 4; 
+  string route_long_name = 5;  
+  string route_color = 6;      
+  string route_text_color = 7; 
+  string trip_headsign = 8;    
+
+  // compressed shape data
+  string encoded_polyline = 9; 
+
+  // A subset of stops strictly for this route/direction.
+  repeated Stop stops = 10; 
+}
+
+message RouteDetailCollection {
+  repeated RouteDetail details = 1;
+}
