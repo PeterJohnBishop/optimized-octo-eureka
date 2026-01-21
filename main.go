@@ -3,17 +3,36 @@ package main
 import (
 	"log"
 	pb "optimized-octo-eureka/google_transit"
+	"optimized-octo-eureka/server"
 	"os"
 
 	"google.golang.org/protobuf/proto"
 )
 
 var (
-	RouteCache map[string][]*pb.RouteDetail
-	TripCache  map[string]*pb.RouteDetail
+	routeMenuData   []*pb.RouteView
+	RouteDetailData map[string][]*pb.RouteDetail
+	tripDetailData  map[string]*pb.RouteDetail
 )
 
-func LoadData(filepath string) {
+func LoadMenuData(filepath string) {
+
+	data, err := os.ReadFile(filepath)
+	if err != nil {
+		log.Fatalf("Failed to read file: %v", err)
+	}
+
+	collection := &pb.RouteViewCollection{}
+	if err := proto.Unmarshal(data, collection); err != nil {
+		log.Fatalf("Failed to parse: %v", err)
+	}
+
+	routeMenuData = collection.Routes
+
+	log.Printf("Loaded %d routes for the main menu.\n", len(collection.Routes))
+}
+
+func LoadDetailData(filepath string) {
 
 	data, err := os.ReadFile(filepath)
 	if err != nil {
@@ -25,13 +44,13 @@ func LoadData(filepath string) {
 		log.Fatalf("Failed to parse Protobuf: %v", err)
 	}
 
-	RouteCache = make(map[string][]*pb.RouteDetail)
-	TripCache = make(map[string]*pb.RouteDetail)
+	RouteDetailData = make(map[string][]*pb.RouteDetail)
+	tripDetailData = make(map[string]*pb.RouteDetail)
 
 	for _, detail := range collection.Details {
-		RouteCache[detail.RouteId] = append(RouteCache[detail.RouteId], detail)
+		RouteDetailData[detail.RouteId] = append(RouteDetailData[detail.RouteId], detail)
 
-		TripCache[detail.TripId] = detail
+		tripDetailData[detail.TripId] = detail
 	}
 
 	log.Printf("Loaded %d route details into memory.\n", len(collection.Details))
@@ -39,5 +58,7 @@ func LoadData(filepath string) {
 
 func main() {
 	log.Println("optimized-octo-eureka")
-	LoadData("optimized-octo-eureka/google_transit/route_details.pb")
+	LoadMenuData("./google_transit/routes_only.pb")
+	LoadDetailData("./google_transit/route_details.pb")
+	server.ServeGin(routeMenuData, RouteDetailData, tripDetailData)
 }

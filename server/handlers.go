@@ -8,6 +8,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+func handleRouteMenuData(routes []*pb.RouteView) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.JSON(http.StatusOK, routes)
+	}
+}
+
 func handleRouteById(routeData map[string][]*pb.RouteDetail) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		routeID := c.Param("route_id")
