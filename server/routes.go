@@ -6,8 +6,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func addProtobufRoutes(r *gin.Engine, routeMenuData []*pb.RouteView, routeData map[string][]*pb.RouteDetail, tripData map[string]*pb.RouteDetail) {
+func addProtobufRoutes(r *gin.Engine, routeMenuData []*pb.RouteItem, routeData map[string][]*pb.RouteDetail, tripData map[string]*pb.RouteDetail) {
 	r.GET("/routes", handleRouteMenuData(routeMenuData))
+	r.GET("/routes/all", handleAllRoutes(routeData))
 	r.GET("/routes/:route_id", handleRouteById(routeData))
 	r.GET("/trips/:trip_id", handleTripDataById(tripData))
 

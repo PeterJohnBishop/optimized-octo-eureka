@@ -7,7 +7,7 @@ OUTPUT_FILE = 'routes_only.pb'
 def main():
     print(f"Reading {INPUT_FILE}...")
     
-    collection = gtfs_pb2.RouteViewCollection()
+    collection = gtfs_pb2.RouteItemCollection()
 
     with open(INPUT_FILE, 'r', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
@@ -22,7 +22,7 @@ def main():
             
             view.route_color = row.get('route_color', 'FFFFFF') 
             view.route_text_color = row.get('route_text_color', '000000')
-            
+            view.route_type = int(row.get('route_type') or 0)            
             count += 1
 
     print(f"Serialized {count} routes.")

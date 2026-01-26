@@ -11,7 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func ServeGin(routeMenuData []*pb.RouteView, routeData map[string][]*pb.RouteDetail, tripData map[string]*pb.RouteDetail) {
+func ServeGin(routeMenuData []*pb.RouteItem, routeData map[string][]*pb.RouteDetail, tripData map[string]*pb.RouteDetail) {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"

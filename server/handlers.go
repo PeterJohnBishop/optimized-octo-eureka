@@ -8,9 +8,19 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func handleRouteMenuData(routes []*pb.RouteView) gin.HandlerFunc {
+func handleRouteMenuData(routes []*pb.RouteItem) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.JSON(http.StatusOK, routes)
+	}
+}
+
+func handleAllRoutes(routeData map[string][]*pb.RouteDetail) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		data := routeData
+		if data == nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "No route data"})
+		}
+		c.JSON(http.StatusOK, data)
 	}
 }
 

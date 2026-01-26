@@ -895,31 +895,32 @@ func (x *RouteDetailCollection) GetDetails() []*RouteDetail {
 	return nil
 }
 
-type RouteView struct {
+type RouteItem struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	RouteId        string                 `protobuf:"bytes,1,opt,name=route_id,json=routeId,proto3" json:"route_id,omitempty"`
 	RouteShortName string                 `protobuf:"bytes,2,opt,name=route_short_name,json=routeShortName,proto3" json:"route_short_name,omitempty"`
 	RouteLongName  string                 `protobuf:"bytes,3,opt,name=route_long_name,json=routeLongName,proto3" json:"route_long_name,omitempty"`
 	RouteColor     string                 `protobuf:"bytes,4,opt,name=route_color,json=routeColor,proto3" json:"route_color,omitempty"`
 	RouteTextColor string                 `protobuf:"bytes,5,opt,name=route_text_color,json=routeTextColor,proto3" json:"route_text_color,omitempty"`
+	RouteType      int32                  `protobuf:"varint,6,opt,name=route_type,json=routeType,proto3" json:"route_type,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
-func (x *RouteView) Reset() {
-	*x = RouteView{}
+func (x *RouteItem) Reset() {
+	*x = RouteItem{}
 	mi := &file_gtfs_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RouteView) String() string {
+func (x *RouteItem) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RouteView) ProtoMessage() {}
+func (*RouteItem) ProtoMessage() {}
 
-func (x *RouteView) ProtoReflect() protoreflect.Message {
+func (x *RouteItem) ProtoReflect() protoreflect.Message {
 	mi := &file_gtfs_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -931,67 +932,74 @@ func (x *RouteView) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RouteView.ProtoReflect.Descriptor instead.
-func (*RouteView) Descriptor() ([]byte, []int) {
+// Deprecated: Use RouteItem.ProtoReflect.Descriptor instead.
+func (*RouteItem) Descriptor() ([]byte, []int) {
 	return file_gtfs_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *RouteView) GetRouteId() string {
+func (x *RouteItem) GetRouteId() string {
 	if x != nil {
 		return x.RouteId
 	}
 	return ""
 }
 
-func (x *RouteView) GetRouteShortName() string {
+func (x *RouteItem) GetRouteShortName() string {
 	if x != nil {
 		return x.RouteShortName
 	}
 	return ""
 }
 
-func (x *RouteView) GetRouteLongName() string {
+func (x *RouteItem) GetRouteLongName() string {
 	if x != nil {
 		return x.RouteLongName
 	}
 	return ""
 }
 
-func (x *RouteView) GetRouteColor() string {
+func (x *RouteItem) GetRouteColor() string {
 	if x != nil {
 		return x.RouteColor
 	}
 	return ""
 }
 
-func (x *RouteView) GetRouteTextColor() string {
+func (x *RouteItem) GetRouteTextColor() string {
 	if x != nil {
 		return x.RouteTextColor
 	}
 	return ""
 }
 
-type RouteViewCollection struct {
+func (x *RouteItem) GetRouteType() int32 {
+	if x != nil {
+		return x.RouteType
+	}
+	return 0
+}
+
+type RouteItemCollection struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Routes        []*RouteView           `protobuf:"bytes,1,rep,name=routes,proto3" json:"routes,omitempty"`
+	Routes        []*RouteItem           `protobuf:"bytes,1,rep,name=routes,proto3" json:"routes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *RouteViewCollection) Reset() {
-	*x = RouteViewCollection{}
+func (x *RouteItemCollection) Reset() {
+	*x = RouteItemCollection{}
 	mi := &file_gtfs_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RouteViewCollection) String() string {
+func (x *RouteItemCollection) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RouteViewCollection) ProtoMessage() {}
+func (*RouteItemCollection) ProtoMessage() {}
 
-func (x *RouteViewCollection) ProtoReflect() protoreflect.Message {
+func (x *RouteItemCollection) ProtoReflect() protoreflect.Message {
 	mi := &file_gtfs_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1003,12 +1011,12 @@ func (x *RouteViewCollection) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RouteViewCollection.ProtoReflect.Descriptor instead.
-func (*RouteViewCollection) Descriptor() ([]byte, []int) {
+// Deprecated: Use RouteItemCollection.ProtoReflect.Descriptor instead.
+func (*RouteItemCollection) Descriptor() ([]byte, []int) {
 	return file_gtfs_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *RouteViewCollection) GetRoutes() []*RouteView {
+func (x *RouteItemCollection) GetRoutes() []*RouteItem {
 	if x != nil {
 		return x.Routes
 	}
@@ -1105,16 +1113,18 @@ const file_gtfs_proto_rawDesc = "" +
 	" \x03(\v2\n" +
 	".gtfs.StopR\x05stops\"D\n" +
 	"\x15RouteDetailCollection\x12+\n" +
-	"\adetails\x18\x01 \x03(\v2\x11.gtfs.RouteDetailR\adetails\"\xc3\x01\n" +
-	"\tRouteView\x12\x19\n" +
+	"\adetails\x18\x01 \x03(\v2\x11.gtfs.RouteDetailR\adetails\"\xe2\x01\n" +
+	"\tRouteItem\x12\x19\n" +
 	"\broute_id\x18\x01 \x01(\tR\arouteId\x12(\n" +
 	"\x10route_short_name\x18\x02 \x01(\tR\x0erouteShortName\x12&\n" +
 	"\x0froute_long_name\x18\x03 \x01(\tR\rrouteLongName\x12\x1f\n" +
 	"\vroute_color\x18\x04 \x01(\tR\n" +
 	"routeColor\x12(\n" +
-	"\x10route_text_color\x18\x05 \x01(\tR\x0erouteTextColor\">\n" +
-	"\x13RouteViewCollection\x12'\n" +
-	"\x06routes\x18\x01 \x03(\v2\x0f.gtfs.RouteViewR\x06routesB\tZ\a./;gtfsb\x06proto3"
+	"\x10route_text_color\x18\x05 \x01(\tR\x0erouteTextColor\x12\x1d\n" +
+	"\n" +
+	"route_type\x18\x06 \x01(\x05R\trouteType\">\n" +
+	"\x13RouteItemCollection\x12'\n" +
+	"\x06routes\x18\x01 \x03(\v2\x0f.gtfs.RouteItemR\x06routesB\tZ\a./;gtfsb\x06proto3"
 
 var (
 	file_gtfs_proto_rawDescOnce sync.Once
@@ -1141,8 +1151,8 @@ var file_gtfs_proto_goTypes = []any{
 	(*ShapePointCollection)(nil),  // 8: gtfs.ShapePointCollection
 	(*RouteDetail)(nil),           // 9: gtfs.RouteDetail
 	(*RouteDetailCollection)(nil), // 10: gtfs.RouteDetailCollection
-	(*RouteView)(nil),             // 11: gtfs.RouteView
-	(*RouteViewCollection)(nil),   // 12: gtfs.RouteViewCollection
+	(*RouteItem)(nil),             // 11: gtfs.RouteItem
+	(*RouteItemCollection)(nil),   // 12: gtfs.RouteItemCollection
 }
 var file_gtfs_proto_depIdxs = []int32{
 	0,  // 0: gtfs.TripCollection.trips:type_name -> gtfs.Trip
@@ -1151,7 +1161,7 @@ var file_gtfs_proto_depIdxs = []int32{
 	3,  // 3: gtfs.ShapePointCollection.shape_points:type_name -> gtfs.ShapePoint
 	1,  // 4: gtfs.RouteDetail.stops:type_name -> gtfs.Stop
 	9,  // 5: gtfs.RouteDetailCollection.details:type_name -> gtfs.RouteDetail
-	11, // 6: gtfs.RouteViewCollection.routes:type_name -> gtfs.RouteView
+	11, // 6: gtfs.RouteItemCollection.routes:type_name -> gtfs.RouteItem
 	7,  // [7:7] is the sub-list for method output_type
 	7,  // [7:7] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name

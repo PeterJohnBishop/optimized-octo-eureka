@@ -10,7 +10,7 @@ import (
 )
 
 var (
-	routeMenuData   []*pb.RouteView
+	routeMenuData   []*pb.RouteItem
 	RouteDetailData map[string][]*pb.RouteDetail
 	tripDetailData  map[string]*pb.RouteDetail
 )
@@ -22,7 +22,7 @@ func LoadMenuData(filepath string) {
 		log.Fatalf("Failed to read file: %v", err)
 	}
 
-	collection := &pb.RouteViewCollection{}
+	collection := &pb.RouteItemCollection{}
 	if err := proto.Unmarshal(data, collection); err != nil {
 		log.Fatalf("Failed to parse: %v", err)
 	}

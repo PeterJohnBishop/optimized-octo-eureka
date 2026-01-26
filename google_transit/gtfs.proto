@@ -98,14 +98,15 @@ message RouteDetailCollection {
   repeated RouteDetail details = 1;
 }
 
-message RouteView {
+message RouteItem {
   string route_id = 1;
   string route_short_name = 2;
   string route_long_name = 3;
   string route_color = 4;
   string route_text_color = 5;
+  int32 route_type = 6;
 }
 
-message RouteViewCollection {
-  repeated RouteView routes = 1;
+message RouteItemCollection {
+  repeated RouteItem routes = 1;
 }
